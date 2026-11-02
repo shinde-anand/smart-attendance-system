@@ -1,161 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>SVM Smart Attendance System</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- Login CSS -->
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/login.css') }}"
-    >
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 
 <body class="login-page">
 
-    <!-- =========================================================
-         BACKGROUND OVERLAY
-         ========================================================= -->
+    <!-- LEFT FEATURES -->
+    <div class="features">
 
-    <div class="login-background-overlay"></div>
+    <div class="feature">
 
+       <div class="feature-icon face-icon">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- scanner corners -->
+        <path d="M8 22V12a4 4 0 0 1 4-4h10"/>
+        <path d="M42 8h10a4 4 0 0 1 4 4v10"/>
+        <path d="M56 42v10a4 4 0 0 1-4 4H42"/>
+        <path d="M22 56H12a4 4 0 0 1-4-4V42"/>
 
-    <!-- =========================================================
-         LEFT FEATURE SECTION
-         ========================================================= -->
+        <!-- face -->
+        <circle cx="32" cy="31" r="15"/>
+        <circle cx="26" cy="29" r="2"/>
+        <circle cx="38" cy="29" r="2"/>
+        <path d="M25 37c4 4 10 4 14 0"/>
+    </svg>
+</div>
 
-    <aside class="features">
-
-        <!-- FACE RECOGNITION -->
-
-        <div class="feature">
-
-            <div class="feature-icon face-icon">
-
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-
-                    <path d="M8 22V12a4 4 0 0 1 4-4h10"/>
-                    <path d="M42 8h10a4 4 0 0 1 4 4v10"/>
-                    <path d="M56 42v10a4 4 0 0 1-4 4H42"/>
-                    <path d="M22 56H12a4 4 0 0 1-4-4V42"/>
-
-                    <circle cx="32" cy="31" r="15"/>
-
-                    <circle cx="26" cy="29" r="2" class="face-dot"/>
-                    <circle cx="38" cy="29" r="2" class="face-dot"/>
-
-                    <path d="M25 37c4 4 10 4 14 0"/>
-
-                </svg>
-
-            </div>
-
-            <div class="feature-text">
-
-                <h3>
-                    Face Recognition
-                </h3>
-
-                <p>
-                    Mark attendance with your face
-                </p>
-
-            </div>
-
+        <div>
+            <h3>Face Recognition</h3>
+            <p>Mark attendance with your face</p>
         </div>
 
+    </div>
 
-        <!-- FINGERPRINT -->
 
-        <div class="feature">
+    <div class="feature">
 
-            <div class="feature-icon">
-
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-
-                    <path d="M32 8c-13 0-23 10-23 23"/>
-                    <path d="M32 15c-9 0-16 7-16 16"/>
-                    <path d="M32 22c-5 0-9 4-9 9"/>
-                    <path d="M32 29c-2 0-4 2-4 4"/>
-                    <path d="M41 55c6-5 9-12 9-21"/>
-                    <path d="M48 50c4-5 6-11 6-18"/>
-                    <path d="M24 54c-7-5-11-13-11-22"/>
-                    <path d="M32 54c-5-4-7-10-7-17"/>
-                    <path d="M32 36c0 7 2 13 6 18"/>
-                    <path d="M39 53c-4-6-6-12-6-20"/>
-                    <path d="M18 45c-2-4-3-8-3-13"/>
-                    <path d="M46 43c2-4 3-8 3-12"/>
-
-                </svg>
-
-            </div>
-
-            <div class="feature-text">
-
-                <h3>
-                    Fingerprint
-                </h3>
-
-                <p>
-                    Quick &amp; Secure
-                </p>
-
-            </div>
-
+        <div class="feature-icon">
+            <i class="fa-solid fa-fingerprint"></i>
         </div>
 
-
-        <!-- QR CODE -->
-
-        <div class="feature">
-
-            <div class="feature-icon">
-
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-
-                    <rect x="8" y="8" width="20" height="20"/>
-                    <rect x="36" y="8" width="20" height="20"/>
-                    <rect x="8" y="36" width="20" height="20"/>
-
-                    <rect x="14" y="14" width="8" height="8" class="qr-fill"/>
-                    <rect x="42" y="14" width="8" height="8" class="qr-fill"/>
-                    <rect x="14" y="42" width="8" height="8" class="qr-fill"/>
-
-                    <rect x="36" y="36" width="7" height="7" class="qr-fill"/>
-                    <rect x="47" y="36" width="9" height="5" class="qr-fill"/>
-                    <rect x="36" y="47" width="5" height="9" class="qr-fill"/>
-                    <rect x="45" y="46" width="5" height="5" class="qr-fill"/>
-                    <rect x="52" y="52" width="4" height="4" class="qr-fill"/>
-
-                </svg>
-
-            </div>
-
-            <div class="feature-text">
-
-                <h3>
-                    QR Code
-                </h3>
-
-                <p>
-                    Scan &amp; Attend
-                </p>
-
-            </div>
-
+        <div>
+            <h3>Fingerprint</h3>
+            <p>Quick &amp; Secure</p>
         </div>
 
-    </aside>
+    </div>
 
 
-    <!-- =========================================================
-         RIGHT SIDE QUOTE
-         ========================================================= -->
+    <div class="feature">
 
-    <aside class="quote-panel">
+        <div class="feature-icon">
+            <i class="fa-solid fa-qrcode"></i>
+        </div>
+
+        <div>
+            <h3>QR Code</h3>
+            <p>Scan &amp; Attend</p>
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+
+    <!-- RIGHT QUOTE -->
+    <div class="quote">
 
         <p>
             "Better<br>
@@ -164,115 +85,39 @@
             Brighter Future"
         </p>
 
-        <div class="quote-accent"></div>
+        <div class="quote-line"></div>
 
-    </aside>
-
-
-    <!-- =========================================================
-         MAIN LOGIN CARD
-         ========================================================= -->
-
-    <main class="login-card">
+    </div>
 
 
-        <!-- =====================================================
-             SVM LOGO
-             ===================================================== -->
+    <!-- LOGIN CARD -->
+    <div class="login-card">
 
+        <!-- LOGO -->
         <div class="svm-logo">
-
-            <!-- WHITE GRADUATION CAP -->
-
-            <svg
-                class="graduation-cap"
-                viewBox="0 0 100 75"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
-
-                <!-- Cap top -->
-                <path
-                    d="M5 27
-                       L50 5
-                       L95 27
-                       L50 49
-                       Z"
-                    fill="#ffffff"
-                />
-
-                <!-- Cap lower body -->
-                <path
-                    d="M22 35
-                       L50 49
-                       L78 35
-                       V49
-                       C78 59 65 68 50 68
-                       C35 68 22 59 22 49
-                       Z"
-                    fill="#ffffff"
-                />
-
-                <!-- Tassel -->
-                <path
-                    d="M87 30
-                       V53"
-                    stroke="#ffffff"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                />
-
-                <circle
-                    cx="87"
-                    cy="57"
-                    r="3"
-                    fill="#ffffff"
-                />
-
-            </svg>
-
-
-            <!-- SVM -->
-
-            <div class="svm-text">
-                SVM
-            </div>
-
+           <div class="graduation-cap">
+           <span class="cap-board"></span>
+           <span class="cap-head"></span>
+           <span class="cap-tassel"></span>
         </div>
-
-
-        <!-- SYSTEM NAME -->
+            SVM
+        </div>
 
         <div class="system-name">
-
             SMART ATTENDANCE SYSTEM
-
         </div>
-
-
-        <!-- TAGLINE -->
 
         <div class="tagline">
-
             <span></span>
-
             Smart · Simple · Secure
-
             <span></span>
-
         </div>
 
 
-        <!-- LOGIN TITLE -->
-
-        <h1>
-            Login to Your Account
-        </h1>
+        <h1>Login to Your Account</h1>
 
 
-        <!-- =====================================================
-             FLASH MESSAGES
-             ===================================================== -->
-
+        <!-- FLASH MESSAGE -->
         {% with messages = get_flashed_messages(with_categories=true) %}
 
             {% if messages %}
@@ -280,9 +125,7 @@
                 {% for category, message in messages %}
 
                     <div class="flash">
-
                         {{ message }}
-
                     </div>
 
                 {% endfor %}
@@ -292,380 +135,182 @@
         {% endwith %}
 
 
-        <!-- =====================================================
-             STUDENT / TEACHER TABS
-             ===================================================== -->
-
+        <!-- STUDENT / TEACHER -->
         <div class="tabs">
-
-            <!-- STUDENT -->
 
             <button
                 type="button"
                 id="studentTab"
-                class="login-tab active"
+                class="active"
                 onclick="selectStudent()">
 
-                <span class="tab-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
-
-                        <circle
-                            cx="12"
-                            cy="8"
-                            r="4"
-                        />
-
-                        <path
-                            d="M4 21c0-4 3.5-7 8-7s8 3 8 7"
-                        />
-
-                    </svg>
-
-                </span>
-
-                Student
+                <i class="fa-solid fa-user"></i>
+&nbsp; Student
 
             </button>
-
-
-            <!-- TEACHER -->
 
             <button
                 type="button"
                 id="teacherTab"
-                class="login-tab"
                 onclick="selectTeacher()">
 
-                <span class="tab-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
-
-                        <circle
-                            cx="12"
-                            cy="7"
-                            r="4"
-                        />
-
-                        <path
-                            d="M4 21c0-4 3.5-7 8-7s8 3 8 7"
-                        />
-
-                        <path
-                            d="M16 4l2-2 2 2"
-                        />
-
-                    </svg>
-
-                </span>
-
-                Teacher
+                <i class="fa-solid fa-user-graduate"></i>
+&nbsp; Teacher
 
             </button>
 
         </div>
 
 
-        <!-- =====================================================
-             LOGIN FORM
-             ===================================================== -->
-
+        <!-- LOGIN FORM -->
         <form
             action="{{ url_for('login') }}"
             method="POST">
-
-            <!-- LOGIN TYPE -->
 
             <input
                 type="hidden"
                 name="login_type"
                 id="loginType"
-                value="student"
-            >
+                value="student">
 
-
-            <!-- USERNAME -->
 
             <div class="input-box">
 
-                <span class="input-icon">
+    <span>
+        <i class="fa-solid fa-user"></i>
+    </span>
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
+    <input
+        type="text"
+        name="username"
+        id="username"
+        placeholder="Student ID / Email"
+        required>
 
-                        <circle
-                            cx="12"
-                            cy="8"
-                            r="4"
-                        />
-
-                        <path
-                            d="M4 21c0-4 3.5-7 8-7s8 3 8 7"
-                        />
-
-                    </svg>
-
-                </span>
-
-                <input
-                    type="text"
-                    name="username"
-                    id="username"
-                    placeholder="Student ID / Email"
-                    required
-                >
-
-            </div>
+</div>
 
 
-            <!-- PASSWORD -->
+           <div class="input-box">
 
-            <div class="input-box">
+    <span>
+        <i class="fa-solid fa-lock"></i>
+    </span>
 
-                <span class="input-icon">
+    <input
+        type="password"
+        name="password"
+        id="password"
+        placeholder="Password"
+        required>
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
+    <button
+        type="button"
+        class="eye"
+        onclick="togglePassword()">
 
-                        <rect
-                            x="5"
-                            y="10"
-                            width="14"
-                            height="10"
-                            rx="2"
-                        />
+        <i class="fa-solid fa-eye"></i>
 
-                        <path
-                            d="M8 10V7a4 4 0 0 1 8 0v3"
-                        />
+    </button>
 
-                    </svg>
+</div>
 
-                </span>
-
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    placeholder="Password"
-                    required
-                >
-
-                <button
-                    type="button"
-                    class="eye"
-                    onclick="togglePassword()"
-                    aria-label="Show password">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
-
-                        <path
-                            d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"
-                        />
-
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="3"
-                        />
-
-                    </svg>
-
-                </button>
-
-            </div>
-
-
-            <!-- FORGOT PASSWORD -->
 
             <div class="forgot">
 
                 <a href="{{ url_for('forgot_password') }}">
-
-                    Forgot Password?
-
+                    ♙ &nbsp;Forgot Password?
                 </a>
 
             </div>
 
 
-            <!-- LOGIN BUTTON -->
-
             <button
-                type="submit"
-                class="login-btn">
+    type="submit"
+    class="login-btn">
 
-                <span class="login-arrow">
-                    →
-                </span>
+    <i class="fa-solid fa-right-to-bracket"></i>
+    &nbsp; Login
 
-                Login
-
-            </button>
+</button>
 
         </form>
 
 
-        <!-- =====================================================
-             REGISTRATION
-             ===================================================== -->
-
+        <!-- REGISTER -->
         <div class="register">
 
-            <div class="register-title">
+    <div class="register-title">
 
-                <span></span>
+        <span></span>
 
-                <p>
-                    Don't have an account?
-                </p>
+        <p>Don't have an account?</p>
 
-                <span></span>
+        <span></span>
 
-            </div>
+    </div>
 
 
-            <div class="register-buttons">
+    <div class="register-buttons">
 
-                <!-- STUDENT REGISTER -->
+        <a href="{{ url_for('register') }}">
 
-                <a href="{{ url_for('register') }}">
+            <i class="fa-solid fa-user-plus"></i>
+            &nbsp; Register as Student
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
-
-                        <circle
-                            cx="9"
-                            cy="8"
-                            r="4"
-                        />
-
-                        <path
-                            d="M2 21c0-4 3-7 7-7"
-                        />
-
-                        <path
-                            d="M17 14v7"
-                        />
-
-                        <path
-                            d="M13.5 17.5h7"
-                        />
-
-                    </svg>
-
-                    Register as Student
-
-                </a>
+        </a>
 
 
-                <!-- TEACHER REGISTER -->
+        <a href="{{ url_for('teacher_register') }}">
 
-                <a href="{{ url_for('teacher_register') }}">
+            <i class="fa-solid fa-user-graduate"></i>
+            &nbsp; Register as Teacher
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true">
+        </a>
 
-                        <circle
-                            cx="12"
-                            cy="8"
-                            r="4"
-                        />
+    </div>
 
-                        <path
-                            d="M4 21c0-4 3.5-7 8-7s8 3 8 7"
-                        />
+</div>
 
-                        <path
-                            d="M16 4l2-2 2 2"
-                        />
+    </div>
 
-                    </svg>
-
-                    Register as Teacher
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-         ========================================================= -->
 
     <script>
 
-        /* =====================================================
-           STUDENT LOGIN
-           ===================================================== */
-
         function selectStudent() {
 
-            document
-                .getElementById("loginType")
-                .value = "student";
+            document.getElementById("loginType").value = "student";
 
             document
                 .getElementById("studentTab")
-                .classList
-                .add("active");
+                .classList.add("active");
 
             document
                 .getElementById("teacherTab")
-                .classList
-                .remove("active");
+                .classList.remove("active");
 
             document
                 .getElementById("username")
                 .placeholder = "Student ID / Email";
-
         }
 
 
-        /* =====================================================
-           TEACHER LOGIN
-           ===================================================== */
-
         function selectTeacher() {
 
-            document
-                .getElementById("loginType")
-                .value = "teacher";
+            document.getElementById("loginType").value = "teacher";
 
             document
                 .getElementById("teacherTab")
-                .classList
-                .add("active");
+                .classList.add("active");
 
             document
                 .getElementById("studentTab")
-                .classList
-                .remove("active");
+                .classList.remove("active");
 
             document
                 .getElementById("username")
                 .placeholder = "Teacher ID / Email";
-
         }
 
-
-        /* =====================================================
-           PASSWORD SHOW / HIDE
-           ===================================================== */
 
         function togglePassword() {
 
@@ -673,13 +318,9 @@
                 document.getElementById("password");
 
             if (password.type === "password") {
-
                 password.type = "text";
-
             } else {
-
                 password.type = "password";
-
             }
 
         }
@@ -687,5 +328,4 @@
     </script>
 
 </body>
-
 </html>

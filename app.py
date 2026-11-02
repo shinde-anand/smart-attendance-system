@@ -136,6 +136,177 @@ def home():
 
 
 # =========================================================
+# ADMIN LOGIN
+# =========================================================
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+
+    if request.method == "GET":
+        return render_template("admin_login.html")
+
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "").strip()
+
+    if not username or not password:
+        flash("Please enter username and password.", "error")
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        query = """
+            SELECT id, username, password, name
+            FROM admins
+            WHERE username = %s
+            LIMIT 1
+        """
+
+        cursor.execute(query, (username,))
+        admin = cursor.fetchone()
+
+        if admin is None:
+            flash("Invalid admin username or password.", "error")
+            return redirect(url_for("admin_login"))
+
+        if not check_password_hash(
+            admin["password"],
+            password
+        ):
+            flash("Invalid admin username or password.", "error")
+            return redirect(url_for("admin_login"))
+
+        session["admin_id"] = admin["id"]
+        session["admin_username"] = admin["username"]
+        session["admin_name"] = admin["name"]
+
+        return redirect(url_for("admin_dashboard"))
+
+    except Exception as e:
+
+        print("ADMIN LOGIN ERROR:", e)
+
+        flash(
+            "Admin login failed. Please try again.",
+            "error"
+        )
+
+        return redirect(url_for("admin_login"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection:
+            connection.close()
+
+
+# =========================================================
+# ADMIN DASHBOARD
+# =========================================================
+
+@app.route("/admin/dashboard")
+def admin_dashboard():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    return render_template(
+        "admin_dashboard.html",
+        admin_name=session.get("admin_name", "Admin")
+    )
+
+# =========================================================
+# ADMIN - STUDENTS
+# =========================================================
+
+@app.route("/admin/students")
+def admin_students():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT
+                id,
+                student_id,
+                name,
+                roll_number,
+                email,
+                phone,
+                department,
+                year,
+                status,
+                created_at
+            FROM students
+            ORDER BY id DESC
+        """)
+
+        students = cursor.fetchall()
+
+        return render_template(
+            "admin_students.html",
+            students=students,
+            admin_name=session.get("admin_name", "Admin")
+        )
+
+    except Exception as e:
+
+        print("ADMIN STUDENTS ERROR:", e)
+
+        flash(
+            "Unable to load student records.",
+            "error"
+        )
+
+        return redirect(url_for("admin_dashboard"))
+
+    finally:
+
+        if cursor:
+            cursor.close()
+
+        if connection:
+            connection.close()
+
+# =========================================================
+# ADMIN - ATTENDANCE
+# =========================================================
+
+@app.route("/admin/attendance")
+def admin_attendance():
+
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    # Temporary data for UI development.
+    # Database schema is NOT being changed or queried here.
+    attendance_records = []
+
+    return render_template(
+        "admin_attendance.html",
+        attendance_records=attendance_records,
+        admin_name=session.get("admin_name", "Admin")
+    )
+
+
+# =========================================================
+# LOGIN
+# =========================================================
+
+# =========================================================
 # LOGIN
 # =========================================================
 
@@ -4072,3 +4243,4 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
+ 

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | SVM Smart Attendance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_login.css') }}">
+</head>
+
+<body class="admin-login-page">
+
+    <div class="admin-bg"></div>
+
+    <main class="admin-card">
+
+        <div class="admin-icon">
+            🛡️
+        </div>
+
+        <h1>SVM</h1>
+
+        <h2>ADMIN PANEL</h2>
+
+        <p class="subtitle">
+            Smart Attendance System
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('admin_login') }}">
+
+            <div class="input-group">
+                <label>Admin Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                🔐 Login as Admin
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-login">
+            ← Back to Student / Teacher Login
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -2,6 +2,10 @@ import cv2
 import os
 import face_recognition
 import mysql.connector
+from dotenv import load_dotenv
+
+# Load database settings from .env
+load_dotenv()
 
 
 # =========================================================
@@ -9,10 +13,12 @@ import mysql.connector
 # =========================================================
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "",
-    "database": "smart_attendance"
+    "host": "mysql-3bace686-shindeanand3624-afc6.e.aivencloud.com",
+    "port": 26165,
+    "user": "avnadmin",
+    "password": os.getenv("DB_PASSWORD"),
+    "database": "defaultdb",
+    "ssl_ca": "ca.pem"
 }
 
 
@@ -36,9 +42,12 @@ def get_db_connection():
 
     return mysql.connector.connect(
         host=DB_CONFIG["host"],
+        port=DB_CONFIG["port"],
         user=DB_CONFIG["user"],
         password=DB_CONFIG["password"],
-        database=DB_CONFIG["database"]
+        database=DB_CONFIG["database"],
+        ssl_ca=DB_CONFIG["ssl_ca"],
+        connection_timeout=15
     )
 
 

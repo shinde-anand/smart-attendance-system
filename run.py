@@ -1942,3 +1942,17 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
+
+    @app.route("/admin/attendance")
+    def admin_attendance():
+
+        if "admin_id" not in session:
+            return redirect(url_for("admin_login"))
+
+        attendance_records = []
+
+        return render_template(
+        "admin_attendance.html",
+        attendance_records=attendance_records,
+        admin_name=session.get("admin_name", "Admin")
+    )

@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+}
+
+body.admin-login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(18, 75, 160, 0.88),
+            rgba(30, 105, 210, 0.72),
+            rgba(30, 45, 120, 0.90)
+        ),
+        url("/static/college-wallpaper.png")
+        center / cover no-repeat;
+}
+
+.admin-bg {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 190, 255, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(90, 100, 255, 0.25),
+            transparent 35%
+        );
+    pointer-events: none;
+}
+
+.admin-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(430px, 90%);
+    padding: 42px 38px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.18),
+            rgba(255, 255, 255, 0.08)
+        );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+    text-align: center;
+}
+
+.admin-icon {
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #19bfff,
+        #2864ff
+    );
+
+    font-size: 34px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 170, 255, 0.45);
+}
+
+.admin-card h1 {
+    margin: 0;
+
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.admin-card h2 {
+    margin: 4px 0;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    margin: 8px 0 30px;
+
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 14px;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.60);
+}
+
+.input-group input:focus {
+    border-color: #20c4ff;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 190, 255, 0.15);
+}
+
+.admin-card button {
+    width: 100%;
+    height: 54px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0db7ff,
+            #2864ff
+        );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(0, 120, 255, 0.35);
+
+    transition: 0.25s;
+}
+
+.admin-card button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 30px rgba(0, 120, 255, 0.48);
+}
+
+.flash-message {
+    margin-bottom: 18px;
+    padding: 11px 14px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    background: rgba(255, 70, 70, 0.20);
+    border: 1px solid rgba(255, 120, 120, 0.35);
+}
+
+.back-login {
+    display: inline-block;
+
+    margin-top: 24px;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 13px;
+
+    text-decoration: none;
+}
+
+.back-login:hover {
+    color: white;
+}
+
+@media (max-width: 600px) {
+
+    .admin-card {
+        padding: 34px 24px;
+    }
+
+    .admin-card h1 {
+        font-size: 36px;
+    }
+
+    .admin-card h2 {
+        font-size: 16px;
+    }
+}

@@ -1,10 +1,19 @@
+import os
 import mysql.connector
+from dotenv import load_dotenv
+
+load_dotenv()
 
 DB_CONFIG = {
-"host": "localhost",
-"user": "root",
-"password": "",
-"database": "smart_attendance"
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT", 26165)),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME"),
+
+    "ssl_ca": os.getenv("SSL_CA"),
+    "ssl_verify_cert": True,
+    "ssl_verify_identity": True
 }
 
 print("Connecting to MySQL...")

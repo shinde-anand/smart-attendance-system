@@ -34,3 +34,8 @@ Thumbs.db
 ca.pem
 import_aiven.py
 test_aiven.py
+
+.env
+venv/
+__pycache__/
+*.pem

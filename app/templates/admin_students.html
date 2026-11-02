@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students | SVM Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(10, 60, 140, 0.95),
+                    rgba(25, 110, 210, 0.90)
+                ),
+                url("/static/college-wallpaper.png")
+                center / cover fixed no-repeat;
+        }
+
+        .page {
+            padding: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 25px;
+            border-radius: 18px;
+
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(14px);
+
+            border: 1px solid rgba(255,255,255,0.20);
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .topbar p {
+            margin: 5px 0 0;
+            opacity: 0.7;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+
+            padding: 9px 16px;
+            border-radius: 10px;
+
+            background: rgba(255,255,255,0.15);
+        }
+
+        .content {
+            margin-top: 25px;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.11);
+            backdrop-filter: blur(14px);
+
+            border: 1px solid rgba(255,255,255,0.18);
+
+            overflow-x: auto;
+        }
+
+        .student-count {
+            margin-bottom: 20px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.12);
+        }
+
+        th {
+            background: rgba(0,0,0,0.18);
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.07);
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .active {
+            background: rgba(30, 220, 130, 0.20);
+            color: #7dffbd;
+        }
+
+        .inactive {
+            background: rgba(255, 80, 80, 0.20);
+            color: #ff9b9b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                padding: 12px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="topbar">
+
+        <div>
+            <h1>👨‍🎓 Students</h1>
+            <p>Student Management</p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="back">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="content">
+
+        <div class="student-count">
+            Total Students: {{ students|length }}
+        </div>
+
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Roll No.</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+                        {{ student.student_id }}
+                    </td>
+
+                    <td>
+                        {{ student.name }}
+                    </td>
+
+                    <td>
+                        {{ student.roll_number }}
+                    </td>
+
+                    <td>
+                        {{ student.email }}
+                    </td>
+
+                    <td>
+                        {{ student.phone }}
+                    </td>
+
+                    <td>
+                        {{ student.department }}
+                    </td>
+
+                    <td>
+                        {{ student.year }}
+                    </td>
+
+                    <td>
+
+                        {% if student.status|upper == "ACTIVE" %}
+
+                            <span class="status active">
+                                ACTIVE
+                            </span>
+
+                        {% else %}
+
+                            <span class="status inactive">
+                                {{ student.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ student.created_at }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <div class="empty">
+                No students found.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

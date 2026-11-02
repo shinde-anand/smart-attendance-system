@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SVM Smart Attendance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(10, 60, 140, 0.94),
+                    rgba(20, 110, 210, 0.88)
+                ),
+                url("/static/college-wallpaper.png")
+                center / cover no-repeat;
+
+            color: white;
+        }
+
+        .dashboard {
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 28px;
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(14px);
+
+            border: 1px solid rgba(255,255,255,0.20);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .brand p {
+            margin: 5px 0 0;
+            opacity: 0.75;
+        }
+
+        .admin-info {
+            text-align: right;
+        }
+
+        .admin-info strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 16px;
+
+            border-radius: 10px;
+            background: rgba(255,80,80,0.85);
+
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            padding: 28px 22px;
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255,255,255,0.18);
+
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.17);
+        }
+
+        .card-icon {
+            font-size: 32px;
+        }
+
+        .card h3 {
+            margin: 15px 0 5px;
+        }
+
+        .card p {
+            margin: 0;
+            opacity: 0.70;
+            font-size: 14px;
+        }
+
+        .welcome {
+            margin-top: 30px;
+            padding: 30px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                padding: 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .admin-info {
+                text-align: left;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="topbar">
+
+        <div class="brand">
+            <h1>SVM Smart Attendance</h1>
+            <p>Admin Dashboard</p>
+        </div>
+
+        <div class="admin-info">
+            <strong>Welcome, {{ admin_name }}</strong>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout">
+                Logout
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">👨‍🎓</div>
+            <h3>Students</h3>
+            <p>Manage student records</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍🏫</div>
+            <h3>Teachers</h3>
+            <p>Manage teacher accounts</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>Attendance</h3>
+            <p>View attendance records</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>Leave Requests</h3>
+            <p>Review student leave requests</p>
+        </div>
+
+    </div>
+
+
+    <div class="welcome">
+
+        <h2>Admin Control Center</h2>
+
+        <p>
+            From this dashboard, administrators can manage
+            students, teachers, attendance and leave requests.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
